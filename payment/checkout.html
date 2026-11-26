@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <title>Secure Checkout</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: #f5f2ed;
+      color: #1f1612;
+      padding: 16px;
+    }
+    .gateway-card {
+      max-width: 440px;
+      margin: 12px auto;
+      background: #fff;
+      border-radius: 18px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+      overflow: hidden;
+    }
+    .gateway-header {
+      background: linear-gradient(135deg, #7a3e1d, #4c2410);
+      color: #fff;
+      padding: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .gateway-header h1 { margin: 0; font-size: 1.1rem; }
+    .gateway-header small { opacity: 0.85; display: block; margin-top: 2px; }
+    .amount-pill {
+      background: rgba(255,255,255,0.18);
+      padding: 8px 14px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 1.15rem;
+    }
+    .section { padding: 18px 20px; }
+    .section-title { font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.05em; color: #6f5e56; margin: 0 0 12px; }
+    .method-list { display: flex; flex-direction: column; gap: 10px; }
+    .method-item {
+      border: 1.5px solid #e6d9cd;
+      border-radius: 12px;
+      padding: 13px 14px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      cursor: pointer;
+      transition: border-color 0.15s, background 0.15s;
+    }
+    .method-item.selected {
+      border-color: #7a3e1d;
+      background: #fdf7f2;
+    }
+    .method-item input { accent-color: #7a3e1d; transform: scale(1.15); }
+    .method-title { font-weight: 600; font-size: 0.96rem; }
+    .method-sub { font-size: 0.8rem; color: #6f5e56; }
+    .btn {
+      width: 100%;
+      border: none;
+      border-radius: 12px;
+      padding: 14px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 12px;
+    }
+    .btn-pay { background: #1b7f4b; color: #fff; }
+    .btn-pay:disabled { opacity: 0.6; }
+    .btn-cancel { background: transparent; color: #b42318; font-size: 0.9rem; margin-top: 6px; }
+    .status-msg { margin-top: 10px; font-size: 0.88rem; color: #b42318; text-align: center; }
+    .secure-note { text-align: center; font-size: 0.78rem; color: #6f5e56; margin-top: 14px; }
+  </style>
+</head>
+<body>
+  <main class="gateway-card">
+    <header class="gateway-header">
+      <div>
+        <h1 id="merchant-name">CafePay Gateway</h1>
+        <small id="order-meta">Order #--</small>
+      </div>
+      <div class="amount-pill" id="amount-display">₹0</div>
+    </header>
+
+    <section class="section">
+      <p class="section-title">Choose Payment Method</p>
+      <div class="method-list" id="method-list">
+        <label class="method-item selected">
+          <input type="radio" name="method" value="UPI" checked />
+          <div>
+            <div class="method-title">UPI (GPay / PhonePe / Paytm)</div>
+            <div class="method-sub">Instant zero-fee verification</div>
+          </div>
+        </label>
+        <label class="method-item">
+          <input type="radio" name="method" value="Card" />
+          <div>
+            <div class="method-title">Credit / Debit Card</div>
+            <div class="method-sub">Visa, Mastercard, RuPay</div>
+          </div>
+        </label>
+        <label class="method-item">
+          <input type="radio" name="method" value="Wallet" />
+          <div>
+            <div class="method-title">Digital Wallet</div>
+            <div class="method-sub">Amazon Pay, Mobikwik</div>
+          </div>
+        </label>
+        <label class="method-item">
+          <input type="radio" name="method" value="COD" />
+          <div>
+            <div class="method-title">Pay on Delivery / Counter</div>
+            <div class="method-sub">Pay via cash or QR when order arrives</div>
+          </div>
+        </label>
+      </div>
+
+      <button type="button" id="pay-btn" class="btn btn-pay">Pay Now</button>
+      <button type="button" id="cancel-btn" class="btn btn-cancel">Cancel Payment</button>
+      <p id="status-msg" class="status-msg" hidden></p>
+      <p class="secure-note">256-bit Encrypted Payment Session • Live Order Sync</p>
+    </section>
+  </main>
+
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const txnRef = params.get("txn") || "";
+    const orderId = params.get("order_id") || "";
+    const amount = Number(params.get("amount") || 0);
+    const currency = params.get("currency") || "₹";
+
+    document.getElementById("order-meta").textContent = `Order #${orderId} • Ref ${txnRef}`;
+    document.getElementById("amount-display").textContent = `${currency}${amount.toFixed(0)}`;
+    const payBtn = document.getElementById("pay-btn");
+    payBtn.textContent = `Pay ${currency}${amount.toFixed(0)} Securely`;
+
+    document.querySelectorAll(".method-item").forEach((label) => {
+      label.addEventListener("click", () => {
+        document.querySelectorAll(".method-item").forEach((l) => l.classList.remove("selected"));
+        label.classList.add("selected");
+        const val = label.querySelector("input").value;
+        payBtn.textContent = val === "COD"
+          ? `Confirm Order (${currency}${amount.toFixed(0)} on Delivery)`
+          : `Pay ${currency}${amount.toFixed(0)} via ${val}`;
+      });
+    });
+
+    async function completePayment(outcome) {
+      const selected = document.querySelector('input[name="method"]:checked')?.value || "UPI";
+      const errEl = document.getElementById("status-msg");
+      errEl.hidden = true;
+      payBtn.disabled = true;
+      payBtn.textContent = "Processing...";
+      try {
+        const res = await fetch("/api/verify_payment.php", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ txn_ref: txnRef, method: selected, outcome }),
+        });
+        const data = await res.json();
+        const status = data.status ? "success" : "failed";
+        const gwTxn = encodeURIComponent(data.data?.gateway_txn_id || "");
+        window.location.href = `cafeai://payment-callback?status=${status}&order_id=${encodeURIComponent(orderId)}&method=${encodeURIComponent(selected)}&txn=${gwTxn}`;
+      } catch (e) {
+        errEl.textContent = "Network error verifying payment.";
+        errEl.hidden = false;
+        payBtn.disabled = false;
+      }
+    }
+
+    payBtn.addEventListener("click", () => completePayment("success"));
+    document.getElementById("cancel-btn").addEventListener("click", () => {
+      window.location.href = `cafeai://payment-callback?status=cancelled&order_id=${encodeURIComponent(orderId)}`;
+    });
+  </script>
+</body>
+</html>

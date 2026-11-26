@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cafe Admin Panel</title>
+  <link rel="stylesheet" href="/admin/styles.css" />
+</head>
+<body>
+  <div id="login-screen" class="login-wrapper">
+    <section class="card login-card animate-pop" aria-labelledby="login-heading">
+      <div class="login-hero">
+        <div id="login-brand-badge" class="brand-badge">CafeAI</div>
+        <button type="button" id="login-theme-btn" class="icon-btn" aria-label="Toggle theme">🌙</button>
+      </div>
+      <h1 id="login-heading">Owner Control Center</h1>
+      <p class="muted">Manage live menu, pricing, Blinkit-style order tracking, AI assistant, and app branding.</p>
+      <form id="login-form" class="stack-form">
+        <label>
+          <span>Username</span>
+          <input id="login-username" name="username" type="text" placeholder="Enter admin username" required autocomplete="username" />
+        </label>
+        <label>
+          <span>Password</span>
+          <input id="login-password" name="password" type="password" placeholder="Enter password" required autocomplete="current-password" />
+        </label>
+        <label>
+          <span>API Base URL</span>
+          <input id="api-base-input" name="api_base" type="text" value="/api" required />
+        </label>
+        <p id="login-error" class="error-text" role="alert" hidden></p>
+        <button type="submit" class="btn btn-primary btn-lg">Sign In to Dashboard</button>
+      </form>
+    </section>
+  </div>
+
+  <div id="dashboard-screen" class="app-shell" hidden>
+    <header class="topbar">
+      <div class="topbar-brand">
+        <span id="topbar-brand-badge" class="brand-badge">Cafe</span>
+        <div>
+          <strong id="topbar-tagline">Owner Control Center</strong>
+          <small id="api-status-label" class="muted">Connected</small>
+        </div>
+      </div>
+      <nav class="tab-nav" aria-label="Admin sections">
+        <button type="button" class="tab-btn active" data-tab="menu">Menu Manager</button>
+        <button type="button" class="tab-btn" data-tab="orders">Orders</button>
+        <button type="button" class="tab-btn" data-tab="ai">AI Assistant</button>
+        <button type="button" class="tab-btn" data-tab="settings">Settings</button>
+      </nav>
+      <div class="topbar-actions">
+        <button type="button" id="theme-toggle-btn" class="icon-btn" aria-label="Toggle dark mode">🌙</button>
+        <button type="button" id="refresh-all-btn" class="btn btn-secondary">Refresh</button>
+        <button type="button" id="logout-btn" class="btn btn-ghost">Logout</button>
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="kpi-grid" aria-label="Cafe metrics">
+        <article class="card kpi-card animate-up">
+          <div class="kpi-head">
+            <span class="kpi-label">Menu Items</span>
+            <span class="kpi-icon">☕</span>
+          </div>
+          <strong id="kpi-total-items" class="kpi-value">0</strong>
+        </article>
+        <article class="card kpi-card animate-up">
+          <div class="kpi-head">
+            <span class="kpi-label">Available Now</span>
+            <span class="kpi-icon">✅</span>
+          </div>
+          <strong id="kpi-available-items" class="kpi-value">0</strong>
+        </article>
+        <article class="card kpi-card animate-up">
+          <div class="kpi-head">
+            <span class="kpi-label">Live Active Orders</span>
+            <span class="kpi-icon">🛵</span>
+          </div>
+          <strong id="kpi-active-orders" class="kpi-value">0</strong>
+        </article>
+        <article class="card kpi-card animate-up kpi-highlight">
+          <div class="kpi-head">
+            <span class="kpi-label">Total Revenue</span>
+            <span class="kpi-icon">💰</span>
+          </div>
+          <strong id="kpi-revenue" class="kpi-value">0</strong>
+        </article>
+      </section>
+
+      <!-- MENU TAB -->
+      <section id="tab-menu" class="tab-panel active">
+        <div class="toolbar">
+          <div class="toolbar-left">
+            <input id="menu-search" type="search" placeholder="Search item name..." aria-label="Search menu items" />
+            <select id="menu-category-filter" aria-label="Filter by category">
+              <option value="All">All Categories</option>
+            </select>
+            <button type="button" id="add-category-btn" class="btn btn-secondary">+ Category</button>
+          </div>
+          <button type="button" id="open-add-modal-btn" class="btn btn-primary">+ Add Menu Item</button>
+        </div>
+
+        <div class="card table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Photo</th>
+                <th>Item</th>
+                <th>Category</th>
+                <th>Price</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="menu-table-body"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ORDERS TAB -->
+      <section id="tab-orders" class="tab-panel" hidden>
+        <div class="toolbar">
+          <div class="toolbar-left">
+            <select id="order-status-filter" aria-label="Filter orders by status">
+              <option value="All">All Statuses</option>
+            </select>
+          </div>
+        </div>
+        <div id="orders-list" class="orders-grid"></div>
+      </section>
+
+      <!-- AI ADMIN TAB -->
+      <section id="tab-ai" class="tab-panel" hidden>
+        <div class="card ai-panel">
+          <h2>AI Business &amp; Menu Assistant</h2>
+          <p class="muted">Ask questions about your live menu, unavailable items, top sellers, or daily revenue.</p>
+          <div id="ai-prompt-chips" class="chip-row"></div>
+          <div id="ai-chat-history" class="chat-history" aria-live="polite"></div>
+          <form id="ai-chat-form" class="chat-input-row">
+            <input id="ai-chat-input" type="text" placeholder="Ask AI Business Assistant..." required />
+            <button type="submit" class="btn btn-primary">Send</button>
+          </form>
+        </div>
+      </section>
+
+      <!-- SETTINGS & BRANDING TAB -->
+      <section id="tab-settings" class="tab-panel" hidden>
+        <div class="settings-grid">
+          <article class="card settings-card">
+            <h2>App Branding &amp; Live Config</h2>
+            <p class="muted">Changes saved here update both the iOS app Splash/Menu and Web Admin immediately via API.</p>
+            <form id="settings-form" class="stack-form">
+              <label>
+                <span>Cafe Name</span>
+                <input id="setting-cafe-name" type="text" required />
+              </label>
+              <label>
+                <span>Express Tagline</span>
+                <input id="setting-cafe-tagline" type="text" required />
+              </label>
+              <label>
+                <span>Currency Symbol</span>
+                <input id="setting-currency" type="text" required />
+              </label>
+              <label>
+                <span>AI Barista Welcome Message</span>
+                <textarea id="setting-ai-welcome" rows="3" required></textarea>
+              </label>
+              <button type="submit" class="btn btn-primary">Save Live Settings</button>
+            </form>
+          </article>
+
+          <article class="card settings-card">
+            <h2>Integrations &amp; Security</h2>
+            <div class="info-list">
+              <div class="info-row">
+                <span>Backend API</span>
+                <code id="settings-api-url">/api</code>
+              </div>
+              <div class="info-row">
+                <span>Payment Checkout</span>
+                <span class="badge badge-ok">Active (/payment/checkout.html)</span>
+              </div>
+              <div class="info-row">
+                <span>Firebase iOS Auth Bridge</span>
+                <span class="badge badge-ok">Ready (/api/customer_auth.php)</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- ADD / EDIT ITEM MODAL -->
+  <dialog id="item-dialog" class="modal-dialog" aria-labelledby="item-dialog-title">
+    <form id="item-form" method="dialog" class="stack-form">
+      <div class="modal-header">
+        <h2 id="item-dialog-title">Add Menu Item</h2>
+        <button type="button" id="close-item-dialog" class="btn btn-ghost">✕</button>
+      </div>
+      <input type="hidden" id="item-id" />
+      <label>
+        <span>Item Name</span>
+        <input id="item-name" type="text" required placeholder="Enter item name" />
+      </label>
+      <div class="two-col">
+        <label>
+          <span>Price</span>
+          <input id="item-price" type="number" step="0.01" min="0" required placeholder="0.00" />
+        </label>
+        <label>
+          <span>MRP / Original Price</span>
+          <input id="item-original-price" type="number" step="0.01" min="0" placeholder="Optional" />
+        </label>
+      </div>
+      <div class="two-col">
+        <label>
+          <span>Category</span>
+          <select id="item-category" required></select>
+        </label>
+        <label>
+          <span>Prep Time (mins)</span>
+          <input id="item-prep-time" type="number" min="1" max="120" value="10" />
+        </label>
+      </div>
+      <div class="two-col">
+        <label>
+          <span>Tag / Badge</span>
+          <input id="item-tag" type="text" placeholder="e.g. Bestseller, Chef Pick" />
+        </label>
+        <label>
+          <span>Rating</span>
+          <input id="item-rating" type="number" step="0.1" min="1" max="5" value="4.7" />
+        </label>
+      </div>
+      <label class="checkbox-row">
+        <input id="item-veg" type="checkbox" checked />
+        <span>Pure Veg Item</span>
+      </label>
+      <label>
+        <span>Description</span>
+        <textarea id="item-description" rows="2" placeholder="Short description for iOS app & AI"></textarea>
+      </label>
+      <div class="upload-box">
+        <img id="item-image-preview" class="item-preview-img" alt="Item preview" hidden />
+        <div class="upload-controls">
+          <label>
+            <span>Upload Item Photo</span>
+            <input id="item-image-file" type="file" accept="image/*" />
+          </label>
+          <label>
+            <span>Or Image URL</span>
+            <input id="item-image-url" type="text" placeholder="/uploads/menu/... or https://..." />
+          </label>
+        </div>
+      </div>
+      <label class="checkbox-row">
+        <input id="item-available" type="checkbox" checked />
+        <span>Available for customers in iOS app</span>
+      </label>
+      <div class="modal-actions">
+        <button type="button" id="cancel-item-btn" class="btn btn-secondary">Cancel</button>
+        <button type="submit" class="btn btn-primary">Save Item</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+  <script src="/admin/app.js"></script>
+</body>
+</html>
