@@ -1,0 +1,692 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		04B422C4D9EE393969B839FE /* FirebaseAuth in Frameworks */ = {isa = PBXBuildFile; productRef = 18B18E215750E181D29823A2 /* FirebaseAuth */; };
+		28607E6A4F97667A6087025D /* AuthStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3D3F53A8CB13F0A436767119 /* AuthStore.swift */; };
+		30FE3FED762B2552E4D5DD96 /* FirebaseCore in Frameworks */ = {isa = PBXBuildFile; productRef = 1225FCAF67FECF42DE0F0998 /* FirebaseCore */; };
+		3373B8E5DD6BF854751B6220 /* OrdersViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = ABB6965F1DC67932E7FCF2E3 /* OrdersViewModel.swift */; };
+		3CDEB1CD2FD9AAD7F171A9D5 /* LiveLocationMapView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 20003DC813825A4D7F9C2FB3 /* LiveLocationMapView.swift */; };
+		42022D7AB42D506F673329D5 /* SceneDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2D238F093C128B5B2EE6D306 /* SceneDelegate.swift */; };
+		4328A5423174CC2CF6B333FF /* MenuView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 54A740558F96BF00CA22A0A3 /* MenuView.swift */; };
+		54BFBFDAD5098A0F1BE36112 /* AppConfigStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = EE1E64580C27C05BF5EB9851 /* AppConfigStore.swift */; };
+		58BB7F95B0DE0F167C0EDE23 /* CafeService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0BC704EA37295E445D185799 /* CafeService.swift */; };
+		653804131D5A89ECE3644872 /* MainTabBarController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4D3FC6767A1F7292376E1604 /* MainTabBarController.swift */; };
+		7571BC7A4C38F9AD15C094C1 /* FirebaseAnalytics in Frameworks */ = {isa = PBXBuildFile; productRef = A1EF7A2AD5854ADC2B6AFDA5 /* FirebaseAnalytics */; };
+		77CB83A8A3B6B5590891D80E /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = F005DE84C278B06FFB8EB339 /* LaunchScreen.storyboard */; };
+		7E898F692152E322AEC29054 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A5565D4FFF9080E6F5CC6C1 /* AppDelegate.swift */; };
+		817C863B3BB0E18B07E34AA3 /* FirebaseManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 694099D8FD6B3914899A18F9 /* FirebaseManager.swift */; };
+		837D47E9136B7C2803C73E87 /* ThemeStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = ECB9EC1E7912A6775CA23A33 /* ThemeStore.swift */; };
+		84E5F4F50419096B4B82C05F /* MenuViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = E8BA4DB4EFC46443E75E0EA0 /* MenuViewModel.swift */; };
+		88533F1E6A4FD56B668A2E7A /* KeychainHelper.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7461C4A00BB1DEA1EF22381D /* KeychainHelper.swift */; };
+		90BF05CA4D96187EB4B5D105 /* AIChatView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6A8C8E024168316754D1AFDB /* AIChatView.swift */; };
+		A4D1FD2026385B1AEB13F47C /* OwnerPanelView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1C8C1AF825AE9E93A218D0BA /* OwnerPanelView.swift */; };
+		A742B8D4C7ED73A3009DA8DC /* CartStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = C98043F57A1558671412BEE3 /* CartStore.swift */; };
+		A7F7FA160A52E1A424086967 /* APIConstants.swift in Sources */ = {isa = PBXBuildFile; fileRef = 01B4075C4AA11272002D2ACE /* APIConstants.swift */; };
+		A86176E25F19E1A37BD0DD56 /* CartView.swift in Sources */ = {isa = PBXBuildFile; fileRef = CCBC4CF115F08B05B45D0019 /* CartView.swift */; };
+		C87C031BBEC5B3CC4B8CB27C /* AIChatViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 05C1E630F5AA3CCBDE80286D /* AIChatViewModel.swift */; };
+		C953D695F03D7053FB76C997 /* CafeAIAppTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 493613B04E5C2EEFD79073C7 /* CafeAIAppTests.swift */; };
+		D4A18D641CDACAB4771DDE52 /* OrdersView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2AB0D5CF18E4D9BFE75EADC7 /* OrdersView.swift */; };
+		D6228251DD5ACBB6FB016349 /* VoiceAssistantManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2899F15D5A877F6DF7E3CFB /* VoiceAssistantManager.swift */; };
+		E037D33FA4284FFA8CAE22F8 /* LocationManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6033C178EDED81A8F571E1FC /* LocationManager.swift */; };
+		E09DEEFE0E154A94B1BF0361 /* UIKitBridges.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2052349FBA0512EF99081C4F /* UIKitBridges.swift */; };
+		EA8581E8469D850B9F25CB3F /* CafeModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = C468318B80250EF100FDA2BA /* CafeModels.swift */; };
+		EC4FFB54606AFDB24831A748 /* GoogleService-Info.plist in Resources */ = {isa = PBXBuildFile; fileRef = 8B7DA12E60694CA0A483DA21 /* GoogleService-Info.plist */; };
+		F2C7B41920A11E002A519CDE /* SplashView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 77449C5AD5B995B1169D4DDE /* SplashView.swift */; };
+		F44F71ED81766CD3E22DE3CA /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 099D78039FFABF92CED13E81 /* Assets.xcassets */; };
+		F868303A14BD86C32805CE8E /* LiveOrderTrackingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F45105818B8DCDDAEA0383B3 /* LiveOrderTrackingView.swift */; };
+		FB0973470A84139385014C88 /* AuthView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4A4BA1E233802E917F390919 /* AuthView.swift */; };
+		FD93459F762C1D3D27CCC300 /* APIClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = CE4166CA346FFDBE13ED6B1A /* APIClient.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		569DC8E4371587321401E266 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 4A4FD3BE4B9BFCF4C8F636A3 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 79D1C2F1514BAA8E4C74350B;
+			remoteInfo = CafeAIApp;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		01B4075C4AA11272002D2ACE /* APIConstants.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = APIConstants.swift; sourceTree = "<group>"; };
+		05C1E630F5AA3CCBDE80286D /* AIChatViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AIChatViewModel.swift; sourceTree = "<group>"; };
+		099D78039FFABF92CED13E81 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		0BC704EA37295E445D185799 /* CafeService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CafeService.swift; sourceTree = "<group>"; };
+		1C8C1AF825AE9E93A218D0BA /* OwnerPanelView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OwnerPanelView.swift; sourceTree = "<group>"; };
+		20003DC813825A4D7F9C2FB3 /* LiveLocationMapView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LiveLocationMapView.swift; sourceTree = "<group>"; };
+		2052349FBA0512EF99081C4F /* UIKitBridges.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UIKitBridges.swift; sourceTree = "<group>"; };
+		2AB0D5CF18E4D9BFE75EADC7 /* OrdersView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OrdersView.swift; sourceTree = "<group>"; };
+		2D238F093C128B5B2EE6D306 /* SceneDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SceneDelegate.swift; sourceTree = "<group>"; };
+		3D3F53A8CB13F0A436767119 /* AuthStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AuthStore.swift; sourceTree = "<group>"; };
+		493613B04E5C2EEFD79073C7 /* CafeAIAppTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CafeAIAppTests.swift; sourceTree = "<group>"; };
+		4A4BA1E233802E917F390919 /* AuthView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AuthView.swift; sourceTree = "<group>"; };
+		4D3FC6767A1F7292376E1604 /* MainTabBarController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MainTabBarController.swift; sourceTree = "<group>"; };
+		54A740558F96BF00CA22A0A3 /* MenuView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MenuView.swift; sourceTree = "<group>"; };
+		5A5565D4FFF9080E6F5CC6C1 /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
+		6033C178EDED81A8F571E1FC /* LocationManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocationManager.swift; sourceTree = "<group>"; };
+		694099D8FD6B3914899A18F9 /* FirebaseManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FirebaseManager.swift; sourceTree = "<group>"; };
+		6A8C8E024168316754D1AFDB /* AIChatView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AIChatView.swift; sourceTree = "<group>"; };
+		6BDF1F69C1B5612EB6BA6CA9 /* CafeAIApp.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = CafeAIApp.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		7461C4A00BB1DEA1EF22381D /* KeychainHelper.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeychainHelper.swift; sourceTree = "<group>"; };
+		77449C5AD5B995B1169D4DDE /* SplashView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SplashView.swift; sourceTree = "<group>"; };
+		8B7DA12E60694CA0A483DA21 /* GoogleService-Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = "GoogleService-Info.plist"; sourceTree = "<group>"; };
+		ABB6965F1DC67932E7FCF2E3 /* OrdersViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OrdersViewModel.swift; sourceTree = "<group>"; };
+		B33184B5653FDCA835D0DF74 /* CafeAIAppTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = CafeAIAppTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		C468318B80250EF100FDA2BA /* CafeModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CafeModels.swift; sourceTree = "<group>"; };
+		C98043F57A1558671412BEE3 /* CartStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CartStore.swift; sourceTree = "<group>"; };
+		CCBC4CF115F08B05B45D0019 /* CartView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CartView.swift; sourceTree = "<group>"; };
+		CE4166CA346FFDBE13ED6B1A /* APIClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = APIClient.swift; sourceTree = "<group>"; };
+		E1C60F9EC0FA929E732143EC /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		E8BA4DB4EFC46443E75E0EA0 /* MenuViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MenuViewModel.swift; sourceTree = "<group>"; };
+		ECB9EC1E7912A6775CA23A33 /* ThemeStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ThemeStore.swift; sourceTree = "<group>"; };
+		EE1E64580C27C05BF5EB9851 /* AppConfigStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppConfigStore.swift; sourceTree = "<group>"; };
+		F005DE84C278B06FFB8EB339 /* LaunchScreen.storyboard */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; path = LaunchScreen.storyboard; sourceTree = "<group>"; };
+		F2899F15D5A877F6DF7E3CFB /* VoiceAssistantManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VoiceAssistantManager.swift; sourceTree = "<group>"; };
+		F45105818B8DCDDAEA0383B3 /* LiveOrderTrackingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LiveOrderTrackingView.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		63A42ECEF43145AE91D26BD7 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				30FE3FED762B2552E4D5DD96 /* FirebaseCore in Frameworks */,
+				04B422C4D9EE393969B839FE /* FirebaseAuth in Frameworks */,
+				7571BC7A4C38F9AD15C094C1 /* FirebaseAnalytics in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		06CC3FF0F2D8E009A5000643 /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				099D78039FFABF92CED13E81 /* Assets.xcassets */,
+				8B7DA12E60694CA0A483DA21 /* GoogleService-Info.plist */,
+				E1C60F9EC0FA929E732143EC /* Info.plist */,
+				F005DE84C278B06FFB8EB339 /* LaunchScreen.storyboard */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+		1AC3E89A60959924450E26CC /* Auth */ = {
+			isa = PBXGroup;
+			children = (
+				4A4BA1E233802E917F390919 /* AuthView.swift */,
+				77449C5AD5B995B1169D4DDE /* SplashView.swift */,
+			);
+			path = Auth;
+			sourceTree = "<group>";
+		};
+		23E99151368F06228DAD6E7D /* Networking */ = {
+			isa = PBXGroup;
+			children = (
+				CE4166CA346FFDBE13ED6B1A /* APIClient.swift */,
+				0BC704EA37295E445D185799 /* CafeService.swift */,
+			);
+			path = Networking;
+			sourceTree = "<group>";
+		};
+		303EEB1E2D0EDF02E6FBAD41 = {
+			isa = PBXGroup;
+			children = (
+				70837CC3B95B6CB97121038B /* CafeAIApp */,
+				78F8E5BC2393D3780B2B72D7 /* CafeAIAppTests */,
+				A866C9DBDFD25C3E834EF924 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		427C1D646980B3D5C9729950 /* Cart */ = {
+			isa = PBXGroup;
+			children = (
+				CCBC4CF115F08B05B45D0019 /* CartView.swift */,
+			);
+			path = Cart;
+			sourceTree = "<group>";
+		};
+		4A5F9EE5414E92A02065481D /* Menu */ = {
+			isa = PBXGroup;
+			children = (
+				54A740558F96BF00CA22A0A3 /* MenuView.swift */,
+				E8BA4DB4EFC46443E75E0EA0 /* MenuViewModel.swift */,
+			);
+			path = Menu;
+			sourceTree = "<group>";
+		};
+		4F10DDF208CD8A875B25C0D8 /* Features */ = {
+			isa = PBXGroup;
+			children = (
+				D7B3FB73610EA17313075934 /* AdminBridge */,
+				CAC630E1D686CF6C8782088F /* AIAssistant */,
+				1AC3E89A60959924450E26CC /* Auth */,
+				427C1D646980B3D5C9729950 /* Cart */,
+				4A5F9EE5414E92A02065481D /* Menu */,
+				AA8BACE9F803859413A7A9DA /* Orders */,
+			);
+			path = Features;
+			sourceTree = "<group>";
+		};
+		602E1650E89BF8417E68D4CD /* Store */ = {
+			isa = PBXGroup;
+			children = (
+				EE1E64580C27C05BF5EB9851 /* AppConfigStore.swift */,
+				3D3F53A8CB13F0A436767119 /* AuthStore.swift */,
+				C98043F57A1558671412BEE3 /* CartStore.swift */,
+				694099D8FD6B3914899A18F9 /* FirebaseManager.swift */,
+				7461C4A00BB1DEA1EF22381D /* KeychainHelper.swift */,
+				6033C178EDED81A8F571E1FC /* LocationManager.swift */,
+				ECB9EC1E7912A6775CA23A33 /* ThemeStore.swift */,
+				2052349FBA0512EF99081C4F /* UIKitBridges.swift */,
+				F2899F15D5A877F6DF7E3CFB /* VoiceAssistantManager.swift */,
+			);
+			path = Store;
+			sourceTree = "<group>";
+		};
+		70837CC3B95B6CB97121038B /* CafeAIApp */ = {
+			isa = PBXGroup;
+			children = (
+				83415D3398E23CF20FF6B466 /* App */,
+				A4783D9B29BFCB2959E33E73 /* Core */,
+				4F10DDF208CD8A875B25C0D8 /* Features */,
+				06CC3FF0F2D8E009A5000643 /* Resources */,
+			);
+			path = CafeAIApp;
+			sourceTree = "<group>";
+		};
+		78F8E5BC2393D3780B2B72D7 /* CafeAIAppTests */ = {
+			isa = PBXGroup;
+			children = (
+				493613B04E5C2EEFD79073C7 /* CafeAIAppTests.swift */,
+			);
+			path = CafeAIAppTests;
+			sourceTree = "<group>";
+		};
+		7E5F844EA3919712B2FC742B /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				C468318B80250EF100FDA2BA /* CafeModels.swift */,
+			);
+			path = Models;
+			sourceTree = "<group>";
+		};
+		83415D3398E23CF20FF6B466 /* App */ = {
+			isa = PBXGroup;
+			children = (
+				5A5565D4FFF9080E6F5CC6C1 /* AppDelegate.swift */,
+				4D3FC6767A1F7292376E1604 /* MainTabBarController.swift */,
+				2D238F093C128B5B2EE6D306 /* SceneDelegate.swift */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		A4783D9B29BFCB2959E33E73 /* Core */ = {
+			isa = PBXGroup;
+			children = (
+				A573E38AA06D10853E1160FD /* Config */,
+				7E5F844EA3919712B2FC742B /* Models */,
+				23E99151368F06228DAD6E7D /* Networking */,
+				602E1650E89BF8417E68D4CD /* Store */,
+			);
+			path = Core;
+			sourceTree = "<group>";
+		};
+		A573E38AA06D10853E1160FD /* Config */ = {
+			isa = PBXGroup;
+			children = (
+				01B4075C4AA11272002D2ACE /* APIConstants.swift */,
+			);
+			path = Config;
+			sourceTree = "<group>";
+		};
+		A866C9DBDFD25C3E834EF924 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				6BDF1F69C1B5612EB6BA6CA9 /* CafeAIApp.app */,
+				B33184B5653FDCA835D0DF74 /* CafeAIAppTests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		AA8BACE9F803859413A7A9DA /* Orders */ = {
+			isa = PBXGroup;
+			children = (
+				20003DC813825A4D7F9C2FB3 /* LiveLocationMapView.swift */,
+				F45105818B8DCDDAEA0383B3 /* LiveOrderTrackingView.swift */,
+				2AB0D5CF18E4D9BFE75EADC7 /* OrdersView.swift */,
+				ABB6965F1DC67932E7FCF2E3 /* OrdersViewModel.swift */,
+			);
+			path = Orders;
+			sourceTree = "<group>";
+		};
+		CAC630E1D686CF6C8782088F /* AIAssistant */ = {
+			isa = PBXGroup;
+			children = (
+				6A8C8E024168316754D1AFDB /* AIChatView.swift */,
+				05C1E630F5AA3CCBDE80286D /* AIChatViewModel.swift */,
+			);
+			path = AIAssistant;
+			sourceTree = "<group>";
+		};
+		D7B3FB73610EA17313075934 /* AdminBridge */ = {
+			isa = PBXGroup;
+			children = (
+				1C8C1AF825AE9E93A218D0BA /* OwnerPanelView.swift */,
+			);
+			path = AdminBridge;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		79D1C2F1514BAA8E4C74350B /* CafeAIApp */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 8DA17452EDB3C2089D65BF33 /* Build configuration list for PBXNativeTarget "CafeAIApp" */;
+			buildPhases = (
+				CB39C2FE3068E171E411C272 /* Sources */,
+				4D320A3058E6CF7BAC171299 /* Resources */,
+				63A42ECEF43145AE91D26BD7 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = CafeAIApp;
+			packageProductDependencies = (
+				1225FCAF67FECF42DE0F0998 /* FirebaseCore */,
+				18B18E215750E181D29823A2 /* FirebaseAuth */,
+				A1EF7A2AD5854ADC2B6AFDA5 /* FirebaseAnalytics */,
+			);
+			productName = CafeAIApp;
+			productReference = 6BDF1F69C1B5612EB6BA6CA9 /* CafeAIApp.app */;
+			productType = "com.apple.product-type.application";
+		};
+		91B5BF9B7A8092A102591C3B /* CafeAIAppTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 78CCAC0C115C51295ECEB20C /* Build configuration list for PBXNativeTarget "CafeAIAppTests" */;
+			buildPhases = (
+				CD0BD5136F00682E78D40F7E /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				C0C7619A29037B79183065BD /* PBXTargetDependency */,
+			);
+			name = CafeAIAppTests;
+			packageProductDependencies = (
+			);
+			productName = CafeAIAppTests;
+			productReference = B33184B5653FDCA835D0DF74 /* CafeAIAppTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		4A4FD3BE4B9BFCF4C8F636A3 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+				};
+			};
+			buildConfigurationList = DCB0AD38025BDCD2C5135A71 /* Build configuration list for PBXProject "CafeAIApp" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = 303EEB1E2D0EDF02E6FBAD41;
+			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				2C3E284625EB68542E9554F6 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */,
+			);
+			preferredProjectObjectVersion = 77;
+			productRefGroup = A866C9DBDFD25C3E834EF924 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				79D1C2F1514BAA8E4C74350B /* CafeAIApp */,
+				91B5BF9B7A8092A102591C3B /* CafeAIAppTests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		4D320A3058E6CF7BAC171299 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				F44F71ED81766CD3E22DE3CA /* Assets.xcassets in Resources */,
+				EC4FFB54606AFDB24831A748 /* GoogleService-Info.plist in Resources */,
+				77CB83A8A3B6B5590891D80E /* LaunchScreen.storyboard in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		CB39C2FE3068E171E411C272 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				90BF05CA4D96187EB4B5D105 /* AIChatView.swift in Sources */,
+				C87C031BBEC5B3CC4B8CB27C /* AIChatViewModel.swift in Sources */,
+				FD93459F762C1D3D27CCC300 /* APIClient.swift in Sources */,
+				A7F7FA160A52E1A424086967 /* APIConstants.swift in Sources */,
+				54BFBFDAD5098A0F1BE36112 /* AppConfigStore.swift in Sources */,
+				7E898F692152E322AEC29054 /* AppDelegate.swift in Sources */,
+				28607E6A4F97667A6087025D /* AuthStore.swift in Sources */,
+				FB0973470A84139385014C88 /* AuthView.swift in Sources */,
+				EA8581E8469D850B9F25CB3F /* CafeModels.swift in Sources */,
+				58BB7F95B0DE0F167C0EDE23 /* CafeService.swift in Sources */,
+				A742B8D4C7ED73A3009DA8DC /* CartStore.swift in Sources */,
+				A86176E25F19E1A37BD0DD56 /* CartView.swift in Sources */,
+				817C863B3BB0E18B07E34AA3 /* FirebaseManager.swift in Sources */,
+				88533F1E6A4FD56B668A2E7A /* KeychainHelper.swift in Sources */,
+				3CDEB1CD2FD9AAD7F171A9D5 /* LiveLocationMapView.swift in Sources */,
+				F868303A14BD86C32805CE8E /* LiveOrderTrackingView.swift in Sources */,
+				E037D33FA4284FFA8CAE22F8 /* LocationManager.swift in Sources */,
+				653804131D5A89ECE3644872 /* MainTabBarController.swift in Sources */,
+				4328A5423174CC2CF6B333FF /* MenuView.swift in Sources */,
+				84E5F4F50419096B4B82C05F /* MenuViewModel.swift in Sources */,
+				D4A18D641CDACAB4771DDE52 /* OrdersView.swift in Sources */,
+				3373B8E5DD6BF854751B6220 /* OrdersViewModel.swift in Sources */,
+				A4D1FD2026385B1AEB13F47C /* OwnerPanelView.swift in Sources */,
+				42022D7AB42D506F673329D5 /* SceneDelegate.swift in Sources */,
+				F2C7B41920A11E002A519CDE /* SplashView.swift in Sources */,
+				837D47E9136B7C2803C73E87 /* ThemeStore.swift in Sources */,
+				E09DEEFE0E154A94B1BF0361 /* UIKitBridges.swift in Sources */,
+				D6228251DD5ACBB6FB016349 /* VoiceAssistantManager.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		CD0BD5136F00682E78D40F7E /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				C953D695F03D7053FB76C997 /* CafeAIAppTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		C0C7619A29037B79183065BD /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 79D1C2F1514BAA8E4C74350B /* CafeAIApp */;
+			targetProxy = 569DC8E4371587321401E266 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		6CFF334AEEBCC7031855F8E1 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.auracafe.tests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/CafeAIApp.app/CafeAIApp";
+			};
+			name = Release;
+		};
+		7BB4C9CF66851CA88564763B /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				INFOPLIST_FILE = CafeAIApp/Resources/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				OTHER_LDFLAGS = (
+					"$(inherited)",
+					"-ObjC",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.auracafe;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		7FA9AEE2A50E878E32D97A97 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.auracafe.tests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/CafeAIApp.app/CafeAIApp";
+			};
+			name = Debug;
+		};
+		834E0D10D097537297F8F7C8 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				MARKETING_VERSION = 1.0.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		9C3C253D40AB2E633BA71903 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				INFOPLIST_FILE = CafeAIApp/Resources/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				OTHER_LDFLAGS = (
+					"$(inherited)",
+					"-ObjC",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.auracafe;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		D9BCC7D21DFD052E4E0BF0E1 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				MARKETING_VERSION = 1.0.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		78CCAC0C115C51295ECEB20C /* Build configuration list for PBXNativeTarget "CafeAIAppTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				7FA9AEE2A50E878E32D97A97 /* Debug */,
+				6CFF334AEEBCC7031855F8E1 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		8DA17452EDB3C2089D65BF33 /* Build configuration list for PBXNativeTarget "CafeAIApp" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				7BB4C9CF66851CA88564763B /* Debug */,
+				9C3C253D40AB2E633BA71903 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		DCB0AD38025BDCD2C5135A71 /* Build configuration list for PBXProject "CafeAIApp" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				834E0D10D097537297F8F7C8 /* Debug */,
+				D9BCC7D21DFD052E4E0BF0E1 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		2C3E284625EB68542E9554F6 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/firebase/firebase-ios-sdk";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 13.2.0;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		1225FCAF67FECF42DE0F0998 /* FirebaseCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 2C3E284625EB68542E9554F6 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseCore;
+		};
+		18B18E215750E181D29823A2 /* FirebaseAuth */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 2C3E284625EB68542E9554F6 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseAuth;
+		};
+		A1EF7A2AD5854ADC2B6AFDA5 /* FirebaseAnalytics */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 2C3E284625EB68542E9554F6 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseAnalytics;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = 4A4FD3BE4B9BFCF4C8F636A3 /* Project object */;
+}

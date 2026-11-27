@@ -1,0 +1,57 @@
+name: CafeAIApp
+options:
+  bundleIdPrefix: com
+  deploymentTarget:
+    iOS: "16.0"
+  xcodeVersion: "16.0"
+packages:
+  Firebase:
+    url: https://github.com/firebase/firebase-ios-sdk
+    from: 13.2.0
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    TARGETED_DEVICE_FAMILY: "1,2"
+    MARKETING_VERSION: "1.0.0"
+    CURRENT_PROJECT_VERSION: "1"
+targets:
+  CafeAIApp:
+    type: application
+    platform: iOS
+    sources:
+      - path: CafeAIApp
+    dependencies:
+      - package: Firebase
+        product: FirebaseCore
+      - package: Firebase
+        product: FirebaseAuth
+      - package: Firebase
+        product: FirebaseAnalytics
+    settings:
+      base:
+        INFOPLIST_FILE: CafeAIApp/Resources/Info.plist
+        PRODUCT_BUNDLE_IDENTIFIER: com.auracafe
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+        OTHER_LDFLAGS:
+          - "$(inherited)"
+          - "-ObjC"
+  CafeAIAppTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - path: CafeAIAppTests
+    dependencies:
+      - target: CafeAIApp
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.auracafe.tests
+schemes:
+  CafeAIApp:
+    build:
+      targets:
+        CafeAIApp: all
+        CafeAIAppTests: [test]
+    test:
+      targets:
+        - CafeAIAppTests
